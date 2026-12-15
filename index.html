@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مايبر | MYBER - الدليل الرسمي للسكربتات والحسابات</title>
+  <title>مايبر | MYBER - الدليل الرسمي للسكربتات والحسابات والروبوكس</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
-        <span>وضع الإدارة السري مفعّل (متصل بالسحابة ☁️)</span>
+        <span>وضع المالك مفعّل (متصل بالسحابة ☁️)</span>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openAdminPanel()" class="bg-black/80 hover:bg-black text-white px-3 py-1 rounded-lg transition">
@@ -87,11 +87,11 @@
   </div>
 
   <!-- Main Content Wrapper -->
-  <div class="max-w-6xl w-full mx-auto px-4 pt-8 pb-24">
+  <div class="max-w-6xl w-full mx-auto px-4 pt-6 pb-20">
 
     <!-- Directory Hero Section -->
-    <header class="text-center py-8 sm:py-12 relative">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-myber-card border border-myber-border text-xs text-zinc-300 mb-5">
+    <header class="text-center py-6 sm:py-8 relative">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-myber-card border border-myber-border text-xs text-zinc-300 mb-4">
         <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
         <span id="cloud-status-text">جاري الاتصال بقاعدة البيانات...</span>
       </div>
@@ -103,42 +103,135 @@
         </h1>
       </div>
 
-      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-        بوابتك الأولى لأقوى السكربتات المجانية والمدفوعة، الحسابات النادرة، أحدث تحديثات الهاكات، وفايندرات السيرفرات والفواكه.
+      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+        بوابتك الأولى لأقوى السكربتات، شحن الروبوكس، الحسابات النادرة، الهاكات المجانية والمدفوعة، وقسم شبابنا المروجين.
       </p>
 
-      <!-- Main Directory Navigation Buttons -->
-      <nav class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
-        <button onclick="switchSection('scripts')" id="nav-scripts" class="dir-btn active flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border transition-all duration-200 bg-myber-red border-myber-red text-white red-glow-shadow font-bold">
+      <!-- LIVE SITE VISITORS & ANALYTICS BAR -->
+      <div class="max-w-4xl mx-auto mb-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+        <!-- Currently Online -->
+        <div class="bg-myber-card/95 border border-emerald-500/30 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg">
+          <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-emerald-400 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>المتواجدون حالياً</span>
+          </div>
+          <div id="stat-online-now" class="text-xl sm:text-2xl font-black text-white font-mono">1</div>
+        </div>
+
+        <!-- Unique Visitors -->
+        <div class="bg-myber-card/95 border border-myber-border rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg">
+          <div class="text-[11px] sm:text-xs font-bold text-zinc-400 mb-1">
+            👥 متصفحو الموقع
+          </div>
+          <div id="stat-unique-visitors" class="text-xl sm:text-2xl font-black text-white font-mono">0</div>
+        </div>
+
+        <!-- Total Page Views -->
+        <div class="bg-myber-card/95 border border-myber-border rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg">
+          <div class="text-[11px] sm:text-xs font-bold text-zinc-400 mb-1">
+            👁️ إجمالي الزيارات
+          </div>
+          <div id="stat-total-visits" class="text-xl sm:text-2xl font-black text-myber-red font-mono">0</div>
+        </div>
+      </div>
+
+      <!-- PINNED OFFICIAL & SHOWCASE SOCIAL ACCOUNTS BAR (Telegram + WhatsApp + Discord) -->
+      <div class="max-w-4xl mx-auto mb-7 bg-myber-card/90 border border-myber-border rounded-2xl p-3.5 sm:p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white">
+            <span class="text-myber-red">📌</span>
+            <span id="pinned-socials-title">حسابات التواصل المثبتة (للشراء أو لعرض حسابك تواصل معنا)</span>
+          </div>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-myber-red/15 text-myber-red border border-myber-red/30 font-bold">مثبت رسمياً</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <!-- Telegram Pinned Card -->
+          <a id="pinned-tg-link" href="https://t.me/myber" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 transition group">
+            <div class="flex items-center gap-2.5 text-right">
+              <span class="w-9 h-9 rounded-lg bg-sky-500/20 flex items-center justify-center text-lg">✈️</span>
+              <div>
+                <div class="text-xs font-extrabold text-sky-400">تليجرام | Telegram</div>
+                <div id="pinned-tg-label" class="text-[11px] font-mono text-zinc-300">@myber</div>
+              </div>
+            </div>
+            <span class="text-sky-400 text-xs font-bold group-hover:-translate-x-1 transition">فتح ↗</span>
+          </a>
+
+          <!-- WhatsApp Pinned Card -->
+          <a id="pinned-wa-link" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition group">
+            <div class="flex items-center gap-2.5 text-right">
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-lg">📱</span>
+              <div>
+                <div class="text-xs font-extrabold text-emerald-400">واتساب | WhatsApp</div>
+                <div id="pinned-wa-label" class="text-[11px] font-mono text-zinc-300" dir="ltr">+9647700000000</div>
+              </div>
+            </div>
+            <span class="text-emerald-400 text-xs font-bold group-hover:-translate-x-1 transition">مراسلة ↗</span>
+          </a>
+
+          <!-- Discord Pinned Card -->
+          <a id="pinned-dc-link" href="https://discord.gg/myber" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition group">
+            <div class="flex items-center gap-2.5 text-right">
+              <span class="w-9 h-9 rounded-lg bg-indigo-500/20 flex items-center justify-center text-lg">💬</span>
+              <div>
+                <div class="text-xs font-extrabold text-indigo-400">ديسكورد | Discord</div>
+                <div id="pinned-dc-label" class="text-[11px] font-mono text-zinc-300">myber_store</div>
+              </div>
+            </div>
+            <span class="text-indigo-400 text-xs font-bold group-hover:-translate-x-1 transition">انضمام ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Directory Navigation Buttons (8 Sections including شبابنا) -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 max-w-6xl mx-auto">
+        <button onclick="switchSection('scripts')" id="nav-scripts" class="dir-btn active flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-red border-myber-red text-white red-glow-shadow font-bold">
           <span class="text-2xl">📜</span>
-          <span class="text-sm sm:text-base">السكربتات</span>
+          <span class="text-xs sm:text-sm">السكربتات</span>
         </button>
 
-        <button onclick="switchSection('accounts')" id="nav-accounts" class="dir-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
+        <button onclick="switchSection('robux')" id="nav-robux" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
+          <span class="text-2xl">💎</span>
+          <span class="text-xs sm:text-sm">الروبوكس</span>
+        </button>
+
+        <button onclick="switchSection('paidhacks')" id="nav-paidhacks" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
+          <span class="text-2xl">👑</span>
+          <span class="text-xs sm:text-sm">هاكات مدفوعة</span>
+        </button>
+
+        <button onclick="switchSection('accounts')" id="nav-accounts" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
           <span class="text-2xl">🎮</span>
-          <span class="text-sm sm:text-base">الحسابات</span>
+          <span class="text-xs sm:text-sm">الحسابات</span>
         </button>
 
-        <button onclick="switchSection('executors')" id="nav-executors" class="dir-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
+        <button onclick="switchSection('executors')" id="nav-executors" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
           <span class="text-2xl">⚡</span>
-          <span class="text-sm sm:text-base">تحديثات الهاكات</span>
+          <span class="text-xs sm:text-sm">تحديثات الهاكات</span>
         </button>
 
-        <button onclick="switchSection('finders')" id="nav-finders" class="dir-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
+        <button onclick="switchSection('finders')" id="nav-finders" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold">
           <span class="text-2xl">🔍</span>
-          <span class="text-sm sm:text-base">الفايندرات</span>
+          <span class="text-xs sm:text-sm">الفايندرات</span>
         </button>
 
-        <button onclick="switchSection('chat')" id="nav-chat" class="dir-btn col-span-2 sm:col-span-1 flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold relative">
-          <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <button onclick="switchSection('shababna')" id="nav-shababna" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold relative">
+          <span class="absolute top-2 left-2 text-[10px] font-black text-amber-400">TOP</span>
+          <span class="text-2xl">🔥</span>
+          <span class="text-xs sm:text-sm">شبابنا</span>
+        </button>
+
+        <button onclick="switchSection('chat')" id="nav-chat" class="dir-btn flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border transition-all duration-200 bg-myber-card border-myber-border text-zinc-300 hover:border-myber-red/60 hover:text-white font-bold relative">
+          <span class="absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span class="text-2xl">💬</span>
-          <span class="text-sm sm:text-base">الدردشة العامة</span>
+          <span class="text-xs sm:text-sm">الدردشة العامة</span>
         </button>
       </nav>
     </header>
 
     <!-- Dynamic Section Container -->
-    <main id="main-content" class="mt-4">
+    <main id="main-content" class="mt-2">
 
       <!-- 1. SCRIPTS SECTION -->
       <section id="section-scripts" class="space-y-6">
@@ -158,14 +251,46 @@
         <div id="scripts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 2. ACCOUNTS SECTION -->
+      <!-- 2. ROBUX SECTION -->
+      <section id="section-robux" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-myber-card border border-myber-border p-4 rounded-2xl">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span class="text-myber-red">💎</span> شحن باقات الروبوكس (Robux)
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">شحن روبوكس مضمون وسريع — اختر الباقة المناسبة وتواصل لإتمام الطلب</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 self-start sm:self-auto">
+            ⚡ تسليم سريع ومضمون
+          </span>
+        </div>
+        <div id="robux-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 3. PAID HACKS SECTION -->
+      <section id="section-paidhacks" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-myber-card border border-myber-border p-4 rounded-2xl">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span class="text-myber-red">👑</span> الهاكات المدفوعة (VIP Executors)
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">مفاتيح واشتراكات رسمية لأقوى الهاكات المدفوعة بدون تقطيع أو باند</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-myber-red/20 text-myber-red border border-myber-red/40 self-start sm:self-auto">
+            🛡️ مفاتيح أصلية 100%
+          </span>
+        </div>
+        <div id="paidhacks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 4. ACCOUNTS SECTION -->
       <section id="section-accounts" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-myber-card border border-myber-border p-4 rounded-2xl">
           <div>
             <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
               <span class="text-myber-red">🎮</span> حسابات روبلوكس المعروضة
             </h2>
-            <p class="text-xs text-zinc-400 mt-0.5">حسابات موثوقة ومضمونة — التسليم يدوي ومباشر عبر الواتساب أو الديسكورد</p>
+            <p class="text-xs text-zinc-400 mt-0.5">حسابات موثوقة ومضمونة — التسليم يدوي ومباشر عبر التليجرام أو الواتساب أو الديسكورد</p>
           </div>
           <div class="flex items-center gap-2 bg-myber-bg p-1.5 rounded-xl border border-myber-border">
             <button onclick="filterAccounts('all')" id="acc-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-myber-red text-white transition">الكل</button>
@@ -175,7 +300,7 @@
         <div id="accounts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 3. EXECUTOR UPDATES SECTION -->
+      <!-- 5. EXECUTOR UPDATES SECTION -->
       <section id="section-executors" class="hidden space-y-6">
         <div class="bg-myber-card border border-myber-border p-4 rounded-2xl">
           <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
@@ -186,7 +311,7 @@
         <div id="executors-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- 4. FINDERS SECTION -->
+      <!-- 6. FINDERS SECTION -->
       <section id="section-finders" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-myber-card border border-myber-border p-4 rounded-2xl">
           <div>
@@ -204,7 +329,23 @@
         <div id="finders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 5. PUBLIC COMMUNITY CHAT SECTION -->
+      <!-- 7. SHABABNA SECTION (TIKTOK PROMOTERS & TOP RANKING) -->
+      <section id="section-shababna" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-myber-card border border-myber-border p-4 rounded-2xl">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span class="text-myber-red">🔥</span> شبابنا — أبطال الترويج على تيك توك
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">قائمة الشرف والتوب لحسابات التيك توك لكل من ساهم في نشر ودعم موقع مايبر</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 self-start sm:self-auto">
+            🏆 ترتيب التوب الرسمي
+          </span>
+        </div>
+        <div id="shababna-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 8. PUBLIC COMMUNITY CHAT SECTION (AUTO-DELETE 24H + OWNER MODERATION) -->
       <section id="section-chat" class="hidden space-y-4">
         <div class="bg-myber-card border border-myber-border rounded-2xl overflow-hidden shadow-2xl">
           <!-- Chat Header -->
@@ -214,11 +355,12 @@
                 💬
               </div>
               <div>
-                <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-                  دردشة مجتمع مايبر
+                <h2 class="text-lg font-extrabold text-white flex flex-wrap items-center gap-2">
+                  <span>دردشة مجتمع مايبر</span>
                   <span id="chat-status-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">مفتوحة للجميع</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">⏳ تُحذف تلقائياً كل 24 ساعة</span>
                 </h2>
-                <p class="text-xs text-zinc-400">دردشة مباشرة ومشتركة بين جميع زوار الموقع</p>
+                <p class="text-xs text-zinc-400 mt-0.5">دردشة مباشرة ومشتركة بين جميع زوار الموقع</p>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -229,12 +371,12 @@
 
           <!-- Pinned Admin Announcement -->
           <div id="chat-pinned-banner" class="hidden bg-myber-red/15 border-b border-myber-red/30 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm">
-            <span class="text-myber-red font-black shrink-0">📌 إعلان الإدارة:</span>
+            <span class="text-myber-red font-black shrink-0">📌 إعلان المالك:</span>
             <p id="chat-pinned-text" class="text-white font-semibold"></p>
           </div>
 
           <!-- Messages Feed -->
-          <div id="chat-messages-box" class="h-[380px] overflow-y-auto p-4 space-y-3 bg-[#0a0a0d]"></div>
+          <div id="chat-messages-box" class="h-[400px] overflow-y-auto p-4 space-y-3 bg-[#0a0a0d]"></div>
 
           <!-- Chat Input Area -->
           <form onsubmit="sendPublicMessage(event)" class="p-3 bg-myber-elevated border-t border-myber-border flex items-center gap-2">
@@ -252,46 +394,10 @@
 
   <!-- Footer -->
   <footer class="border-t border-myber-border bg-myber-card/60 py-6 text-center text-xs text-zinc-500">
-    <p>جميع الحقوق محفوظة © 2026 <span class="text-white font-bold">مايبر | MYBER</span> — منصة السكربتات والحسابات</p>
+    <p>جميع الحقوق محفوظة © 2026 <span class="text-white font-bold">مايبر | MYBER</span> — منصة السكربتات والروبوكس والحسابات</p>
   </footer>
 
-  <!-- BOTTOM FLOATING SUPPORT WIDGET -->
-  <div class="fixed bottom-5 left-5 z-40">
-    <div id="support-popover" class="hidden mb-3 w-72 bg-myber-card border border-myber-border rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-myber-red p-3.5 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-lg">🎧</span>
-          <div>
-            <h4 class="font-extrabold text-sm">الدعم الفني المباشر</h4>
-            <p class="text-[11px] text-white/80">تواصل معنا للاستفسار أو الشراء اليدوي</p>
-          </div>
-        </div>
-        <button onclick="toggleSupportPopover()" class="text-white/80 hover:text-white text-lg leading-none">✕</button>
-      </div>
-      <div class="p-4 space-y-2.5">
-        <a id="support-wa-link" href="#" target="_blank" class="flex items-center justify-between w-full p-3 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 font-bold text-xs transition">
-          <span class="flex items-center gap-2"><span class="text-base">📱</span> تواصل عبر واتساب</span>
-          <span>↗</span>
-        </a>
-        <a id="support-dc-link" href="#" target="_blank" class="flex items-center justify-between w-full p-3 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-500/30 text-indigo-400 font-bold text-xs transition">
-          <span class="flex items-center gap-2"><span class="text-base">💬</span> سيرفر الديسكورد</span>
-          <span>↗</span>
-        </a>
-        <button onclick="copyDiscordUser()" class="flex items-center justify-between w-full p-3 rounded-xl bg-myber-elevated hover:bg-myber-border border border-myber-border text-zinc-200 font-bold text-xs transition">
-          <span class="flex items-center gap-2"><span class="text-base">📋</span> نسخ يوزر الديسكورد</span>
-          <span id="support-dc-user-label" class="font-mono text-myber-red">myber</span>
-        </button>
-      </div>
-    </div>
-
-    <button onclick="toggleSupportPopover()" class="flex items-center gap-2.5 bg-myber-card hover:bg-myber-elevated text-white border border-myber-red/60 px-4 py-3 rounded-full shadow-xl red-glow-shadow transition-all">
-      <span class="w-2.5 h-2.5 rounded-full bg-myber-red animate-ping"></span>
-      <span class="font-extrabold text-xs sm:text-sm">الدعم الفني</span>
-      <span class="text-base">🎧</span>
-    </button>
-  </div>
-
-  <!-- MODAL 1: MANUAL ORDER -->
+  <!-- MODAL 1: MANUAL ORDER (Telegram + WhatsApp + Discord) -->
   <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-myber-card border border-myber-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-myber-border pb-3">
@@ -301,12 +407,15 @@
       <div class="bg-myber-bg border border-myber-border rounded-xl p-4 space-y-1.5">
         <span class="text-xs text-myber-red font-bold" id="order-item-category">القسم</span>
         <h4 class="text-base font-extrabold text-white" id="order-item-title">اسم المنتج</h4>
-        <p class="text-sm text-zinc-300 font-mono" id="order-item-price">السعر: $0</p>
+        <p class="text-sm text-zinc-300 font-mono" id="order-item-price">السعر: 0</p>
       </div>
       <p class="text-xs text-zinc-400 leading-relaxed">
         الدفع والتسليم يتم بشكل يدوي ومباشر لضمان حقك. اختر وسيلة التواصل المناسبة وسيتم تجهيز رسالة طلبك تلقائياً:
       </p>
       <div class="space-y-2.5">
+        <a id="order-tg-btn" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+          <span>✈️ إرسال الطلب عبر تليجرام</span>
+        </a>
         <a id="order-wa-btn" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
           <span>📱 إرسال الطلب عبر واتساب</span>
         </a>
@@ -345,7 +454,7 @@
         <div class="w-12 h-12 rounded-2xl bg-myber-red/20 border border-myber-red/40 flex items-center justify-center text-2xl mx-auto mb-2">
           🔐
         </div>
-        <h3 class="text-lg font-black text-white">الوصول السري للإدارة</h3>
+        <h3 class="text-lg font-black text-white">الوصول السري للمالك</h3>
         <p class="text-xs text-zinc-400">أدخل الرمز السري للمتابعة</p>
       </div>
       <form onsubmit="verifySecretPassword(event)" class="space-y-3">
@@ -376,11 +485,14 @@
       <!-- Admin Navigation Tabs -->
       <div class="flex overflow-x-auto border-b border-myber-border bg-myber-bg px-4 pt-3 gap-2">
         <button onclick="switchAdminTab('scripts')" id="admin-tab-scripts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-myber-red text-white whitespace-nowrap">📜 السكربتات</button>
+        <button onclick="switchAdminTab('robux')" id="admin-tab-robux" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">💎 الروبوكس</button>
+        <button onclick="switchAdminTab('paidhacks')" id="admin-tab-paidhacks" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">👑 هاكات مدفوعة</button>
         <button onclick="switchAdminTab('accounts')" id="admin-tab-accounts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">🎮 الحسابات</button>
         <button onclick="switchAdminTab('executors')" id="admin-tab-executors" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">⚡ تحديثات الهاكات</button>
         <button onclick="switchAdminTab('finders')" id="admin-tab-finders" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">🔍 الفايندرات</button>
-        <button onclick="switchAdminTab('chat')" id="admin-tab-chat" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">💬 إدارة الدردشة</button>
-        <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">⚙️ الإعدادات والتواصل</button>
+        <button onclick="switchAdminTab('shababna')" id="admin-tab-shababna" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">🔥 شبابنا (التوب)</button>
+        <button onclick="switchAdminTab('chat')" id="admin-tab-chat" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">💬 إدارة الدردشة والحظر</button>
+        <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold text-zinc-400 hover:text-white whitespace-nowrap">📌 التواصل والإعدادات</button>
       </div>
 
       <!-- Admin Content Body -->
@@ -399,7 +511,7 @@
               </select>
             </div>
             <div id="new-script-price-wrap" class="hidden">
-              <input type="text" id="new-script-price" placeholder="السعر (مثال: 5$ أو 10 آلاف)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
+              <input type="text" id="new-script-price" placeholder="السعر والعملة التي تحددها (مثال: 5$ أو 10,000 د.ع أو 10 آسيا)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
             </div>
             <textarea id="new-script-desc" rows="2" placeholder="وصف ومميزات السكربت..." class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required></textarea>
             <textarea id="new-script-code" dir="ltr" rows="2" placeholder='loadstring(game:HttpGet("..."))()' class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs font-mono text-emerald-400"></textarea>
@@ -408,13 +520,44 @@
           <div id="admin-scripts-list" class="space-y-2"></div>
         </div>
 
+        <!-- TAB: MANAGE ROBUX -->
+        <div id="admin-view-robux" class="hidden space-y-6">
+          <form onsubmit="addRobuxPack(event)" class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
+            <h3 class="text-sm font-extrabold text-myber-red">+ إضافة باقة روبوكس جديدة (حدد السعر والعملة بحرية)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="new-robux-amount" placeholder="كمية الروبوكس (مثال: 1000 Robux)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-robux-price" placeholder="السعر والعملة بكيفيك (مثال: 15,000 د.ع أو 10$)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-robux-delivery" placeholder="طريقة الشحن (مثال: كيم باس / كروب / فوري)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+            </div>
+            <textarea id="new-robux-desc" rows="2" placeholder="ملاحظات الباقة (مثال: شامل الضريبة، تسليم خلال 10 دقائق...)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white"></textarea>
+            <button type="submit" class="bg-myber-red hover:bg-myber-redHover text-white font-bold px-4 py-2 rounded-lg text-xs">نشر باقة الروبوكس للجميع</button>
+          </form>
+          <div id="admin-robux-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB: MANAGE PAID HACKS -->
+        <div id="admin-view-paidhacks" class="hidden space-y-6">
+          <form onsubmit="addPaidHack(event)" class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
+            <h3 class="text-sm font-extrabold text-myber-red">+ إضافة هاك مدفوع VIP (حدد السعر والعملة بحرية)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="new-phack-name" placeholder="اسم الهاك (مثال: Wave VIP)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-phack-platform" placeholder="المنصة (PC / جوال)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-phack-duration" placeholder="المدة (أسبوع / شهر / دائم)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-phack-price" placeholder="السعر والعملة بكيفيك (مثال: 10$ أو 15 ألف)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+            </div>
+            <textarea id="new-phack-features" rows="2" placeholder="مميزات الهاك المدفوع (افصل بفاصلة: مستوى 8 UNC, بدون باند, دعم 24 ساعة...)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required></textarea>
+            <button type="submit" class="bg-myber-red hover:bg-myber-redHover text-white font-bold px-4 py-2 rounded-lg text-xs">نشر الهاك المدفوع للجميع</button>
+          </form>
+          <div id="admin-paidhacks-list" class="space-y-2"></div>
+        </div>
+
         <!-- TAB: MANAGE ACCOUNTS -->
         <div id="admin-view-accounts" class="hidden space-y-6">
           <form onsubmit="addAccount(event)" class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
             <h3 class="text-sm font-extrabold text-myber-red">+ إضافة حساب روبلوكس جديد</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input type="text" id="new-acc-title" placeholder="عنوان الحساب (مثال: حساب بلوكس ماكس)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
-              <input type="text" id="new-acc-price" placeholder="السعر (مثال: 15$ أو 20 ألف)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-acc-price" placeholder="السعر والعملة بكيفيك (مثال: 15$ أو 25 ألف)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
               <select id="new-acc-status" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white">
                 <option value="available">متاح للبيع</option>
                 <option value="sold">مباع</option>
@@ -429,7 +572,7 @@
         <!-- TAB: MANAGE EXECUTORS -->
         <div id="admin-view-executors" class="hidden space-y-6">
           <form onsubmit="addExecutor(event)" class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
-            <h3 class="text-sm font-extrabold text-myber-red">+ إضافة أو تحديث هاك</h3>
+            <h3 class="text-sm font-extrabold text-myber-red">+ إضافة أو تحديث هاك مجاني</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <input type="text" id="new-exec-name" placeholder="اسم الهاك (مثال: Delta)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
               <input type="text" id="new-exec-platform" placeholder="المنصة (جوال / PC)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
@@ -456,7 +599,7 @@
                 <option value="free">مجاني</option>
                 <option value="paid">مدفوع VIP</option>
               </select>
-              <input type="text" id="new-finder-price" placeholder="السعر (إذا كان مدفوع)" class="hidden bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
+              <input type="text" id="new-finder-price" placeholder="السعر والعملة بكيفيك (إذا كان مدفوع)" class="hidden bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
             </div>
             <textarea id="new-finder-desc" rows="2" placeholder="وصف الفايندر..." class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required></textarea>
             <textarea id="new-finder-code" dir="ltr" rows="2" placeholder="كود الفايندر أو رابط الديسكورد..." class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs font-mono text-emerald-400"></textarea>
@@ -465,8 +608,28 @@
           <div id="admin-finders-list" class="space-y-2"></div>
         </div>
 
-        <!-- TAB: MANAGE PUBLIC CHAT -->
+        <!-- TAB: MANAGE SHABABNA (TIKTOK PROMOTERS & TOP RANKING) -->
+        <div id="admin-view-shababna" class="hidden space-y-6">
+          <form onsubmit="addShababnaMember(event)" class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
+            <h3 class="text-sm font-extrabold text-myber-red">+ إضافة مروج جديد في قسم «شبابنا» وتحديد ترتيبه في التوب</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="new-shabab-name" placeholder="اسم الشخص (مثال: علي العراقي)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-shabab-tiktok" placeholder="يوزر التيك توك (مثال: @ali_rbx)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" required />
+              <input type="number" id="new-shabab-rank" min="1" placeholder="ترتيب التوب (1 = التوب الأول)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" required />
+              <input type="text" id="new-shabab-badge" placeholder="إنجاز الترويج (مثال: 50K مشاهدة)" class="bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
+            </div>
+            <input type="url" id="new-shabab-link" placeholder="رابط حساب التيك توك (https://www.tiktok.com/@...)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" required />
+            <button type="submit" class="bg-myber-red hover:bg-myber-redHover text-white font-bold px-4 py-2 rounded-lg text-xs">🔥 إضافة وتثبيت في قسم شبابنا</button>
+          </form>
+          <div id="admin-shababna-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB: MANAGE PUBLIC CHAT & USER BANS -->
         <div id="admin-view-chat" class="hidden space-y-5">
+          <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-xl text-xs text-amber-200 flex items-center justify-between gap-2">
+            <span>⏳ <strong>الحذف التلقائي مفعّل:</strong> أي رسالة يمر عليها 24 ساعة تُحذف تلقائياً من قاعدة البيانات ومن شاشة الزوار.</span>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
               <h4 class="text-sm font-extrabold text-white">📌 إعلان مثبت أعلى الدردشة</h4>
@@ -477,42 +640,60 @@
             <div class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
               <h4 class="text-sm font-extrabold text-white">🛡️ التحكم السريع بالدردشة</h4>
               <div class="flex flex-wrap gap-2">
-                <button onclick="toggleChatLock()" id="admin-toggle-chat-lock-btn" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">🔒 قفل الدردشة مؤقتاً</button>
-                <button onclick="clearAllChatMessages()" class="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs">🗑️ مسح جميع الرسائل</button>
+                <button onclick="toggleChatLock()" id="admin-toggle-chat-lock-btn" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">🔒 قفل الدردشة مؤقتاً</button>
+                <button onclick="toggleLinkBlock()" id="admin-toggle-links-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">🔗 حظر الروابط: مفعّل</button>
+                <button onclick="clearAllChatMessages()" class="px-3.5 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs">🗑️ مسح كل الرسائل الآن</button>
               </div>
             </div>
           </div>
 
           <div class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
-            <h4 class="text-sm font-extrabold text-white">🚫 الكلمات الممنوعة (تُحجب تلقائياً)</h4>
+            <h4 class="text-sm font-extrabold text-white">🚫 الكلمات الممنوعة (تُحجب وتُمنع تلقائياً)</h4>
             <input type="text" id="admin-banned-words-input" placeholder="اكتب الكلمات مفصولة بفاصلة (مثال: سبام, تهكير, احتيال)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
-            <button onclick="saveBannedWords()" class="bg-myber-elevated hover:bg-myber-border text-white font-bold px-4 py-2 rounded-lg text-xs">حفظ قائمة الحظر</button>
+            <button onclick="saveBannedWords()" class="bg-myber-elevated hover:bg-myber-border text-white font-bold px-4 py-2 rounded-lg text-xs">حفظ قائمة الكلمات الممنوعة</button>
+          </div>
+
+          <!-- Banned Users List -->
+          <div class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-myber-red">⛔ المستخدمون المحظورون من الدردشة</h4>
+              <span class="text-[11px] text-zinc-400">يمكنك حظر أي مستخدم من زر (🚫 حظر) بجانب رسالته في الدردشة</span>
+            </div>
+            <div id="admin-banned-users-list" class="space-y-2"></div>
           </div>
         </div>
 
-        <!-- TAB: SETTINGS -->
+        <!-- TAB: SETTINGS & PINNED SOCIAL ACCOUNTS -->
         <div id="admin-view-settings" class="hidden space-y-4">
           <div class="bg-myber-bg border border-myber-border p-4 rounded-xl space-y-4">
-            <h3 class="text-sm font-extrabold text-myber-red">⚙️ إعدادات التواصل والأمان</h3>
+            <h3 class="text-sm font-extrabold text-myber-red">📌 إدارة حسابات التواصل المثبتة (تليجرام + واتساب + ديسكورد)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-zinc-400 mb-1">عنوان شريط حسابات التواصل المثبتة في الواجهة</label>
+                <input type="text" id="setting-pinned-socials-title" placeholder="حسابات التواصل المثبتة (للشراء أو لعرض حسابك تواصل معنا)" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
               <div>
-                <label class="block text-xs text-zinc-400 mb-1">رقم الواتساب (مع رمز الدولة بدون +)</label>
+                <label class="block text-xs text-sky-400 font-bold mb-1">✈️ يوزر التليجرام (بدون @)</label>
+                <input type="text" id="setting-telegram-user" placeholder="myber" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs text-emerald-400 font-bold mb-1">📱 رقم الواتساب (مع رمز الدولة بدون +)</label>
                 <input type="text" id="setting-whatsapp" placeholder="9647700000000" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
               </div>
               <div>
-                <label class="block text-xs text-zinc-400 mb-1">رابط سيرفر الديسكورد</label>
+                <label class="block text-xs text-indigo-400 font-bold mb-1">💬 رابط سيرفر الديسكورد</label>
                 <input type="url" id="setting-discord-link" placeholder="https://discord.gg/..." class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
               </div>
               <div>
-                <label class="block text-xs text-zinc-400 mb-1">يوزر الديسكورد الخاص بك</label>
-                <input type="text" id="setting-discord-user" placeholder="myber#0001" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
+                <label class="block text-xs text-indigo-400 font-bold mb-1">💬 يوزر الديسكورد المثبت</label>
+                <input type="text" id="setting-discord-user" placeholder="myber_store" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
               </div>
-              <div>
-                <label class="block text-xs text-zinc-400 mb-1">الرمز السري للوحة التحكم</label>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-zinc-400 mb-1">🔐 الرمز السري للوحة التحكم</label>
                 <input type="text" id="setting-admin-pass" class="w-full bg-myber-card border border-myber-border rounded-lg px-3 py-2 text-xs text-white font-mono" />
               </div>
             </div>
-            <button onclick="saveSiteSettings()" class="bg-myber-red hover:bg-myber-redHover text-white font-bold px-5 py-2.5 rounded-lg text-xs">💾 حفظ جميع الإعدادات للجميع</button>
+            <button onclick="saveSiteSettings()" class="bg-myber-red hover:bg-myber-redHover text-white font-bold px-5 py-2.5 rounded-lg text-xs">💾 حفظ وتثبيت الحسابات للجميع في السحابة ☁️</button>
           </div>
         </div>
 
@@ -526,7 +707,7 @@
   <!-- FIREBASE CLOUD INTEGRATION + APP LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBKQK0JvvUYgm-dThk03VJtbHCgfBAatVM",
@@ -540,18 +721,32 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const storeDocRef = doc(db, "myber_site", "main_store_v1");
+    const statsDocRef = doc(db, "myber_site", "analytics_v1");
 
     const DEFAULT_PASSWORD = 'fttgtthtt123';
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const ONLINE_TIMEOUT_MS = 90 * 1000; // 90 seconds active heartbeat
+
+    // Generate / retrieve persistent visitor Device ID
+    let visitorId = localStorage.getItem('myber_visitor_id');
+    if (!visitorId) {
+      visitorId = 'usr_' + Math.random().toString(36).substring(2, 10) + '_' + Date.now().toString(36);
+      localStorage.setItem('myber_visitor_id', visitorId);
+    }
 
     const defaultData = {
       settings: {
+        pinnedSocialsTitle: 'حسابات التواصل المثبتة (للشراء أو لعرض حسابك تواصل معنا)',
+        telegramUser: 'myber',
         whatsapp: '9647700000000',
         discordLink: 'https://discord.gg/myber',
         discordUser: 'myber_store',
         adminPassword: DEFAULT_PASSWORD,
-        pinnedAnnouncement: 'أهلاً بكم في مايبر! الطلبات اليدوية متوفرة 24 ساعة عبر الواتساب والديسكورد 🔥',
+        pinnedAnnouncement: 'أهلاً بكم في مايبر! الرسائل تُحذف تلقائياً كل 24 ساعة، وتفقدوا قسم شبابنا في الأعلى 🔥',
         chatLocked: false,
-        bannedWords: ['نصاب', 'احتيال']
+        blockLinks: true,
+        bannedWords: ['نصاب', 'احتيال'],
+        bannedUsers: []
       },
       scripts: [
         {
@@ -562,24 +757,32 @@
           price: 'مجاني',
           desc: 'تلفيل تلقائي سريع، تجميع فواكه، ريدات تلقائية، وبدون مفتاح (Keyless).',
           code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()'
+        }
+      ],
+      robux: [
+        {
+          id: 401,
+          amount: '400 Robux',
+          price: '6,000 د.ع',
+          delivery: 'كيم باس / كروب',
+          desc: 'شحن سريع ومضمون 100% مع تغطية ضريبة روبلوكس.'
         },
         {
-          id: 2,
-          title: 'Myber VIP Auto-Bounty',
-          game: 'Blox Fruits',
-          type: 'paid',
-          price: '10$',
-          desc: 'سكربت صيد باونتي تلقائي بسرعة خرافية مع حماية كاملة من الباند وتحديثات مستمرة.',
-          code: ''
-        },
+          id: 402,
+          amount: '1,000 Robux',
+          price: '15,000 د.ع',
+          delivery: 'كيم باس / كروب',
+          desc: 'الأكثر طلباً — تسليم فوري عبر التليجرام أو الواتساب.'
+        }
+      ],
+      paidHacks: [
         {
-          id: 3,
-          title: 'Speed Hub X',
-          game: 'Fisch / All Games',
-          type: 'free',
-          price: 'مجاني',
-          desc: 'صيد تلقائي، بيع فوري، وانتقال سريع لجميع الجزر بواجهة سلسة.',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua"))()'
+          id: 501,
+          name: 'Wave VIP Executor',
+          platform: 'كمبيوتر (Windows)',
+          duration: 'اشتراك شهري',
+          price: '12$',
+          features: ['أقوى مشغل سكربتات 100% UNC', 'تحديثات فورية بعد كل تحديث لروبلوكس', 'حماية عالية ودعم فني مباشر']
         }
       ],
       accounts: [
@@ -589,13 +792,6 @@
           price: '15$',
           status: 'available',
           specs: ['ليفل 2600 ماكس', 'سيف CDK + Soul Guitar', 'فواكه مخزنة: ليوبارد ودراغون', 'إيميل غير مربوط']
-        },
-        {
-          id: 102,
-          title: 'حساب روبلوكس قديم 2016 + سكنات مميزة',
-          price: '25$',
-          status: 'available',
-          specs: ['تاريخ الإنشاء 2016', 'أغراض نادرة غير قابلة للتكرار', 'تسليم فوري مع كامل المعلومات']
         }
       ],
       executors: [
@@ -606,22 +802,6 @@
           version: 'v2.654',
           status: 'working',
           link: 'https://deltaexploits.gg'
-        },
-        {
-          id: 202,
-          name: 'Codex Mobile',
-          platform: 'أندرويد / iOS',
-          version: 'v2.654',
-          status: 'working',
-          link: 'https://codex.lol'
-        },
-        {
-          id: 203,
-          name: 'Wave PC',
-          platform: 'كمبيوتر (Windows)',
-          version: 'v1.4.2',
-          status: 'updating',
-          link: 'https://getwave.gg'
         }
       ],
       finders: [
@@ -632,23 +812,27 @@
           price: 'مجاني',
           desc: 'ينقلك تلقائياً بين السيرفرات عند ظهور جزيرة الميراج أو فاكهة أسطورية.',
           code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/myber-hub/fruit-finder/main/loader.lua"))()'
-        },
+        }
+      ],
+      shababna: [
         {
-          id: 302,
-          title: 'فايندر مايبر الخاص VIP (بوت ديسكورد)',
-          type: 'paid',
-          price: '8$ شهرياً',
-          desc: 'إشعارات فورية في الديسكورد لسيرفرات الفواكه النادرة، الكيتسوني، والريبر.',
-          code: ''
+          id: 601,
+          name: 'مايبر الرسمي',
+          tiktok: '@myber',
+          rank: 1,
+          badge: 'المؤسس والداعم الأول',
+          link: 'https://www.tiktok.com/@myber'
         }
       ],
       chatMessages: [
         {
           id: 1,
           sender: 'مايبر',
+          senderId: 'owner_myber',
           isAdmin: true,
-          text: 'حياكم الله جميعاً في دردشة مايبر! أي استفسار تقدرون تتواصلون مع الدعم بالأسفل.',
-          time: '09:00 م'
+          text: 'حياكم الله جميعاً في دردشة مايبر! الرسائل تُحذف تلقائياً كل 24 ساعة 🔥',
+          time: 'الآن',
+          timestamp: Date.now()
         }
       ]
     };
@@ -660,21 +844,109 @@
     let currentFinderFilter = 'all';
     let currentOrderText = '';
 
-    // Real-time Cloud Sync Listener
+    // ==========================================
+    // LIVE ANALYTICS & ONLINE PRESENCE TRACKER
+    // ==========================================
+    let analyticsInitialized = false;
+
+    async function trackVisitorAnalytics() {
+      if (analyticsInitialized) return;
+      analyticsInitialized = true;
+
+      const isNewUniqueBrowser = !localStorage.getItem('myber_counted_unique');
+      const isNewSessionVisit = !sessionStorage.getItem('myber_counted_session');
+
+      if (isNewUniqueBrowser) localStorage.setItem('myber_counted_unique', 'true');
+      if (isNewSessionVisit) sessionStorage.setItem('myber_counted_session', 'true');
+
+      try {
+        await setDoc(statsDocRef, {
+          totalVisits: increment(isNewSessionVisit ? 1 : 0),
+          uniqueVisitors: increment(isNewUniqueBrowser ? 1 : 0),
+          activeUsers: {
+            [visitorId]: Date.now()
+          }
+        }, { merge: true });
+      } catch (err) {
+        console.error("Analytics track error:", err);
+      }
+    }
+
+    // Heartbeat every 30 seconds to keep live online count accurate
+    setInterval(async () => {
+      try {
+        await setDoc(statsDocRef, {
+          activeUsers: {
+            [visitorId]: Date.now()
+          }
+        }, { merge: true });
+      } catch (e) {}
+    }, 30000);
+
+    // Listen to live analytics updates
+    onSnapshot(statsDocRef, (snap) => {
+      if (!snap.exists()) {
+        trackVisitorAnalytics();
+        return;
+      }
+      const data = snap.data();
+      const totalVisits = data.totalVisits || 1;
+      const uniqueVisitors = data.uniqueVisitors || 1;
+      const activeMap = data.activeUsers || {};
+      const now = Date.now();
+
+      let onlineCount = 0;
+      for (const uid in activeMap) {
+        if (now - activeMap[uid] < ONLINE_TIMEOUT_MS) {
+          onlineCount++;
+        }
+      }
+      if (onlineCount < 1) onlineCount = 1;
+
+      document.getElementById('stat-online-now').textContent = onlineCount.toLocaleString('en-US');
+      document.getElementById('stat-unique-visitors').textContent = uniqueVisitors.toLocaleString('en-US');
+      document.getElementById('stat-total-visits').textContent = totalVisits.toLocaleString('en-US');
+    });
+
+    trackVisitorAnalytics();
+
+    // ==========================================
+    // MAIN STORE CLOUD SYNC
+    // ==========================================
+    function filterExpiredMessages(messages) {
+      const now = Date.now();
+      return (messages || []).filter(m => {
+        if (!m.timestamp) return true;
+        return (now - m.timestamp) < TWENTY_FOUR_HOURS_MS;
+      });
+    }
+
     onSnapshot(storeDocRef, async (docSnap) => {
       const dot = document.getElementById('cloud-status-dot');
       const txt = document.getElementById('cloud-status-text');
 
       if (docSnap.exists()) {
         const cloudData = docSnap.data();
+        const rawMessages = cloudData.chatMessages || [];
+        const validMessages = filterExpiredMessages(rawMessages);
+
         appData = {
           settings: { ...defaultData.settings, ...(cloudData.settings || {}) },
           scripts: cloudData.scripts || [],
+          robux: cloudData.robux !== undefined ? cloudData.robux : defaultData.robux,
+          paidHacks: cloudData.paidHacks !== undefined ? cloudData.paidHacks : defaultData.paidHacks,
           accounts: cloudData.accounts || [],
           executors: cloudData.executors || [],
           finders: cloudData.finders || [],
-          chatMessages: cloudData.chatMessages || []
+          shababna: cloudData.shababna !== undefined ? cloudData.shababna : defaultData.shababna,
+          chatMessages: validMessages
         };
+
+        if (validMessages.length !== rawMessages.length) {
+          try {
+            await setDoc(storeDocRef, appData);
+          } catch (e) {}
+        }
       } else {
         try {
           await setDoc(storeDocRef, defaultData);
@@ -692,16 +964,25 @@
       const dot = document.getElementById('cloud-status-dot');
       const txt = document.getElementById('cloud-status-text');
       dot.className = "w-2 h-2 rounded-full bg-myber-red";
-      txt.textContent = "تنبيه: يرجى تفعيل Firestore Test Mode في Firebase";
+      txt.textContent = "تنبيه: يرجى التأكد من اتصال قاعدة البيانات";
       refreshAllUI();
     });
+
+    setInterval(() => {
+      const before = appData.chatMessages.length;
+      appData.chatMessages = filterExpiredMessages(appData.chatMessages);
+      if (appData.chatMessages.length !== before) {
+        renderChat();
+        saveData();
+      }
+    }, 60000);
 
     async function saveData() {
       try {
         await setDoc(storeDocRef, appData);
       } catch (err) {
         console.error("Save error:", err);
-        showToast("خطأ في الحفظ! تأكد من تفعيل Test Mode في Firestore");
+        showToast("خطأ في الحفظ السحابي!");
       }
     }
 
@@ -709,9 +990,12 @@
       updateAdminUIState();
       updateSupportLinks();
       renderScripts();
+      renderRobux();
+      renderPaidHacks();
       renderAccounts();
       renderExecutors();
       renderFinders();
+      renderShababna();
       renderChat();
       if (isAdmin && !document.getElementById('admin-panel-modal').classList.contains('hidden')) {
         renderAdminLists();
@@ -778,7 +1062,7 @@
         closeModal('secret-login-modal');
         updateAdminUIState();
         openAdminPanel();
-        showToast('تم فتح الوضع السري للإدارة بنجاح');
+        showToast('تم فتح الوضع السري للمالك بنجاح');
       } else {
         document.getElementById('secret-login-error').classList.remove('hidden');
       }
@@ -802,10 +1086,10 @@
     }
 
     // ==========================================
-    // DIRECTORY NAVIGATION
+    // DIRECTORY NAVIGATION (8 SECTIONS)
     // ==========================================
     window.switchSection = function(sectionName) {
-      ['scripts', 'accounts', 'executors', 'finders', 'chat'].forEach(sec => {
+      ['scripts', 'robux', 'paidhacks', 'accounts', 'executors', 'finders', 'shababna', 'chat'].forEach(sec => {
         document.getElementById(`section-${sec}`).classList.add('hidden');
         const btn = document.getElementById(`nav-${sec}`);
         btn.classList.remove('bg-myber-red', 'border-myber-red', 'text-white', 'red-glow-shadow');
@@ -863,6 +1147,59 @@
             ? `<button onclick="openCodeModal(${s.id}, 'script')" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-extrabold text-xs transition">📋 الحصول على السكربت</button>`
             : `<button onclick="openOrderModal('سكربت VIP', '${s.title.replace(/'/g, "\\'")}', '${s.price}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">🛒 شراء السكربت (${s.price})</button>`
           }
+        </div>
+      `).join('');
+    }
+
+    function renderRobux() {
+      const grid = document.getElementById('robux-grid');
+      if (!appData.robux || appData.robux.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">لا توجد باقات روبوكس مضافة حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appData.robux.map(r => `
+        <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">💎 ${r.delivery || 'شحن سريع'}</span>
+              <span class="text-base font-black text-myber-red font-mono">${r.price}</span>
+            </div>
+            <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2">
+              <span>${r.amount}</span>
+            </h3>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${r.desc || 'شحن روبوكس مضمون وسريع عبر الدعم المباشر.'}</p>
+          </div>
+          <button onclick="openOrderModal('شحن روبوكس', '${r.amount.replace(/'/g, "\\'")}', '${r.price}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
+            🛒 شراء الباقة (${r.price})
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderPaidHacks() {
+      const grid = document.getElementById('paidhacks-grid');
+      if (!appData.paidHacks || appData.paidHacks.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">لا توجد هاكات مدفوعة معروضة حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appData.paidHacks.map(h => `
+        <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">👑 ${h.duration}</span>
+              <span class="text-base font-black text-myber-red font-mono">${h.price}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-1">${h.name}</h3>
+            <p class="text-xs text-zinc-400 mb-3">المنصة: <span class="text-white font-semibold">${h.platform}</span></p>
+            <ul class="space-y-1.5 mb-5">
+              ${(h.features || []).map(f => `<li class="text-xs text-zinc-300 flex items-center gap-2"><span class="text-myber-red">✔</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="openOrderModal('هاك مدفوع VIP', '${h.name.replace(/'/g, "\\'")} (${h.duration})', '${h.price}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
+            👑 شراء الهاك (${h.price})
+          </button>
         </div>
       `).join('');
     }
@@ -978,8 +1315,79 @@
     }
 
     // ==========================================
-    // PUBLIC COMMUNITY CHAT LOGIC
+    // RENDER SHABABNA SECTION (TOP RANKING)
     // ==========================================
+    function renderShababna() {
+      const grid = document.getElementById('shababna-grid');
+      const sorted = [...(appData.shababna || [])].sort((a, b) => (Number(a.rank) || 999) - (Number(b.rank) || 999));
+
+      if (sorted.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">لا توجد حسابات مضافة في قسم شبابنا حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = sorted.map(member => {
+        const rank = Number(member.rank) || 99;
+        let rankStyle = {
+          border: 'border-myber-border hover:border-myber-red/60',
+          badgeBg: 'bg-myber-elevated text-zinc-300 border-myber-border',
+          icon: `#${rank} في التوب`,
+          glow: ''
+        };
+
+        if (rank === 1) {
+          rankStyle = {
+            border: 'border-amber-400/70',
+            badgeBg: 'bg-amber-400/20 text-amber-300 border-amber-400/40',
+            icon: '🥇 TOP #1 التوب الأول',
+            glow: 'shadow-[0_0_25px_rgba(251,191,36,0.2)]'
+          };
+        } else if (rank === 2) {
+          rankStyle = {
+            border: 'border-zinc-300/60',
+            badgeBg: 'bg-zinc-300/20 text-zinc-200 border-zinc-300/40',
+            icon: '🥈 TOP #2 التوب الثاني',
+            glow: ''
+          };
+        } else if (rank === 3) {
+          rankStyle = {
+            border: 'border-amber-700/70',
+            badgeBg: 'bg-amber-700/25 text-amber-500 border-amber-700/40',
+            icon: '🥉 TOP #3 التوب الثالث',
+            glow: ''
+          };
+        }
+
+        const cleanTiktok = member.tiktok.startsWith('@') ? member.tiktok : `@${member.tiktok}`;
+
+        return `
+          <div class="bg-myber-card border ${rankStyle.border} ${rankStyle.glow} rounded-2xl p-5 flex flex-col justify-between transition-all duration-200">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-black px-2.5 py-1 rounded-lg border ${rankStyle.badgeBg}">${rankStyle.icon}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-400 border border-pink-500/30">TikTok</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1">${escapeHTML(member.name)}</h3>
+              <p class="text-xs font-mono text-zinc-400 mb-2" dir="ltr">${escapeHTML(cleanTiktok)}</p>
+              ${member.badge ? `<p class="text-xs text-amber-300/90 font-semibold mb-4">🔥 ${escapeHTML(member.badge)}</p>` : '<div class="mb-4"></div>'}
+            </div>
+            <a href="${member.link}" target="_blank" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-myber-red to-pink-600 hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition">
+              <span>🎵 زيارة حساب التيك توك</span>
+              <span>↗</span>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // PUBLIC COMMUNITY CHAT & MODERATION LOGIC
+    // ==========================================
+    function isCurrentUserBanned() {
+      const bannedList = appData.settings.bannedUsers || [];
+      return bannedList.some(b => b.id === visitorId);
+    }
+
     function renderChat() {
       const box = document.getElementById('chat-messages-box');
       const pinnedBanner = document.getElementById('chat-pinned-banner');
@@ -995,11 +1403,20 @@
         pinnedBanner.classList.add('hidden');
       }
 
-      if (appData.settings.chatLocked && !isAdmin) {
-        statusBadge.textContent = 'مقفلة من الإدارة';
+      const userBanned = !isAdmin && isCurrentUserBanned();
+
+      if (userBanned) {
+        statusBadge.textContent = 'أنت محظور من الدردشة';
         statusBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30';
         msgInput.disabled = true;
-        msgInput.placeholder = 'الدردشة مغلقة حالياً من قبل الإدارة...';
+        msgInput.placeholder = 'تم حظرك من المشاركة في الدردشة من قبل المالك.';
+        sendBtn.disabled = true;
+        sendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else if (appData.settings.chatLocked && !isAdmin) {
+        statusBadge.textContent = 'مقفلة من المالك';
+        statusBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        msgInput.disabled = true;
+        msgInput.placeholder = 'الدردشة مغلقة حالياً من قبل المالك...';
         sendBtn.disabled = true;
         sendBtn.classList.add('opacity-50', 'cursor-not-allowed');
       } else {
@@ -1011,42 +1428,73 @@
         sendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
 
-      if (appData.chatMessages.length === 0) {
-        box.innerHTML = `<div class="h-full flex items-center justify-center text-zinc-500 text-xs">لا توجد رسائل بعد.. كن أول من يبدأ الحديث!</div>`;
+      const validMsgs = filterExpiredMessages(appData.chatMessages);
+
+      if (validMsgs.length === 0) {
+        box.innerHTML = `<div class="h-full flex items-center justify-center text-zinc-500 text-xs">لا توجد رسائل حالياً.. كن أول من يبدأ الحديث! (تُحذف الرسائل تلقائياً كل 24 ساعة)</div>`;
         return;
       }
 
-      box.innerHTML = appData.chatMessages.map(m => `
+      box.innerHTML = validMsgs.map(m => {
+        const senderId = m.senderId || '';
+        const isSenderBanned = (appData.settings.bannedUsers || []).some(b => b.id === senderId);
+        return `
         <div class="flex items-start justify-between gap-3 p-3 rounded-xl ${m.isAdmin ? 'bg-myber-red/10 border border-myber-red/30' : 'bg-myber-card border border-myber-border'}">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold ${m.isAdmin ? 'text-myber-red' : 'text-white'}">${m.sender}</span>
-              ${m.isAdmin ? `<span class="text-[10px] bg-myber-red text-white px-2 py-0.5 rounded-md font-bold">👑 الإدارة</span>` : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold ${m.isAdmin ? 'text-myber-red' : 'text-white'}">${escapeHTML(m.sender)}</span>
+              ${m.isAdmin ? `<span class="text-[10px] bg-myber-red text-white px-2 py-0.5 rounded-md font-bold">👑 المالك</span>` : ''}
+              ${isSenderBanned && isAdmin ? `<span class="text-[10px] bg-rose-900/60 text-rose-300 px-2 py-0.5 rounded font-bold">محظور</span>` : ''}
               <span class="text-[10px] text-zinc-500">${m.time}</span>
             </div>
             <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed break-words">${escapeHTML(m.text)}</p>
           </div>
-          ${isAdmin ? `<button onclick="deleteChatMessage(${m.id})" title="حذف الرسالة" class="text-zinc-500 hover:text-myber-red text-xs px-2 py-1 rounded bg-black/40 shrink-0">🗑️</button>` : ''}
+          ${isAdmin ? `
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!m.isAdmin && senderId ? `
+                <button onclick="banChatUser('${senderId}', '${escapeHTML(m.sender).replace(/'/g, "\\'")}')" title="حظر المستخدم" class="text-amber-400 hover:bg-amber-500/20 text-[11px] font-bold px-2 py-1 rounded bg-black/50 border border-amber-500/30">
+                  🚫 حظر
+                </button>
+              ` : ''}
+              <button onclick="deleteChatMessage(${m.id})" title="حذف الرسالة" class="text-rose-400 hover:bg-rose-500/20 text-[11px] font-bold px-2 py-1 rounded bg-black/50 border border-rose-500/30">
+                🗑️ حذف
+              </button>
+            </div>
+          ` : ''}
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       box.scrollTop = box.scrollHeight;
     }
 
     window.sendPublicMessage = async function(e) {
       e.preventDefault();
+      if (!isAdmin && isCurrentUserBanned()) {
+        showToast('أنت محظور من الكتابة في الدردشة!');
+        return;
+      }
       if (appData.settings.chatLocked && !isAdmin) return;
 
       const input = document.getElementById('chat-message-input');
       const text = input.value.trim();
       if (!text) return;
 
-      if (!isAdmin && (appData.settings.bannedWords || []).length > 0) {
-        const lower = text.toLowerCase();
-        const hasBanned = appData.settings.bannedWords.some(w => w.trim() && lower.includes(w.trim().toLowerCase()));
-        if (hasBanned) {
-          showToast('رسالتك تحتوي على كلمات غير مسموح بها!');
-          return;
+      if (!isAdmin) {
+        if (appData.settings.blockLinks) {
+          const urlPattern = /(https?:\/\/|www\.|\.com|\.net|\.org|\.gg|t\.me\/|discord\.gg)/i;
+          if (urlPattern.test(text)) {
+            showToast('🚫 يمنع إرسال الروابط في الدردشة!');
+            return;
+          }
+        }
+        if ((appData.settings.bannedWords || []).length > 0) {
+          const lower = text.toLowerCase();
+          const hasBanned = appData.settings.bannedWords.some(w => w.trim() && lower.includes(w.trim().toLowerCase()));
+          if (hasBanned) {
+            showToast('🚫 رسالتك تحتوي على كلمات محظورة!');
+            return;
+          }
         }
       }
 
@@ -1061,12 +1509,16 @@
       const now = new Date();
       const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
 
+      appData.chatMessages = filterExpiredMessages(appData.chatMessages);
+
       appData.chatMessages.push({
         id: Date.now(),
         sender: username,
+        senderId: isAdmin ? 'owner_myber' : visitorId,
         isAdmin: isAdmin,
         text: text,
-        time: timeStr
+        time: timeStr,
+        timestamp: Date.now()
       });
 
       if (appData.chatMessages.length > 80) {
@@ -1081,15 +1533,40 @@
       if (!isAdmin) return;
       appData.chatMessages = appData.chatMessages.filter(m => m.id !== id);
       await saveData();
-      showToast('تم حذف الرسالة للجميع');
+      showToast('🗑️ تم حذف الرسالة للجميع');
+    };
+
+    window.banChatUser = async function(targetId, targetName) {
+      if (!isAdmin || !targetId) return;
+      if (!appData.settings.bannedUsers) appData.settings.bannedUsers = [];
+
+      if (!appData.settings.bannedUsers.some(b => b.id === targetId)) {
+        appData.settings.bannedUsers.push({
+          id: targetId,
+          name: targetName || 'مستخدم',
+          bannedAt: new Date().toLocaleDateString('ar-IQ')
+        });
+      }
+
+      appData.chatMessages = appData.chatMessages.filter(m => m.senderId !== targetId);
+
+      await saveData();
+      showToast(`🚫 تم حظر (${targetName}) ومسح رسائله من الدردشة`);
+    };
+
+    window.unbanChatUser = async function(targetId) {
+      if (!isAdmin) return;
+      appData.settings.bannedUsers = (appData.settings.bannedUsers || []).filter(b => b.id !== targetId);
+      await saveData();
+      showToast('✅ تم فك الحظر عن المستخدم');
     };
 
     function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     // ==========================================
-    // MODALS: ORDER, CODE & SUPPORT
+    // MODALS: ORDER, CODE & PINNED SOCIALS
     // ==========================================
     window.openOrderModal = function(category, title, price) {
       document.getElementById('order-item-category').textContent = category;
@@ -1097,7 +1574,11 @@
       document.getElementById('order-item-price').textContent = `السعر: ${price}`;
 
       currentOrderText = `مرحباً مايبر، أرغب بشراء:\n- القسم: ${category}\n- الطلب: ${title}\n- السعر: ${price}`;
+      const tgUser = (appData.settings.telegramUser || 'myber').replace('@', '');
+      const tgUrl = `https://t.me/${tgUser}?text=${encodeURIComponent(currentOrderText)}`;
       const waUrl = `https://wa.me/${appData.settings.whatsapp}?text=${encodeURIComponent(currentOrderText)}`;
+
+      document.getElementById('order-tg-btn').href = tgUrl;
       document.getElementById('order-wa-btn').href = waUrl;
 
       document.getElementById('order-modal').classList.remove('hidden');
@@ -1132,22 +1613,22 @@
       document.getElementById(id).classList.add('hidden');
     };
 
-    window.toggleSupportPopover = function() {
-      const pop = document.getElementById('support-popover');
-      pop.classList.toggle('hidden');
-      updateSupportLinks();
-    };
-
     function updateSupportLinks() {
-      document.getElementById('support-wa-link').href = `https://wa.me/${appData.settings.whatsapp}?text=${encodeURIComponent('مرحباً دعم مايبر، لدي استفسار')}`;
-      document.getElementById('support-dc-link').href = appData.settings.discordLink;
-      document.getElementById('support-dc-user-label').textContent = appData.settings.discordUser;
-    }
+      const tgUser = (appData.settings.telegramUser || 'myber').replace('@', '');
+      const waNum = appData.settings.whatsapp || '9647700000000';
+      const dcLink = appData.settings.discordLink || 'https://discord.gg/myber';
+      const dcUser = appData.settings.discordUser || 'myber_store';
 
-    window.copyDiscordUser = function() {
-      navigator.clipboard.writeText(appData.settings.discordUser);
-      showToast(`تم نسخ يوزر الديسكورد: ${appData.settings.discordUser}`);
-    };
+      document.getElementById('pinned-socials-title').textContent = appData.settings.pinnedSocialsTitle || 'حسابات التواصل المثبتة (للشراء أو لعرض حسابك تواصل معنا)';
+      document.getElementById('pinned-tg-link').href = `https://t.me/${tgUser}`;
+      document.getElementById('pinned-tg-label').textContent = `@${tgUser}`;
+
+      document.getElementById('pinned-wa-link').href = `https://wa.me/${waNum}?text=${encodeURIComponent('مرحباً مايبر، أتواصل معك بخصوص الموقع / عرض حساب')}`;
+      document.getElementById('pinned-wa-label').textContent = `+${waNum}`;
+
+      document.getElementById('pinned-dc-link').href = dcLink;
+      document.getElementById('pinned-dc-label').textContent = dcUser;
+    }
 
     // ==========================================
     // SECRET ADMIN PANEL ACTIONS (CLOUD SYNCED)
@@ -1160,7 +1641,7 @@
     };
 
     window.switchAdminTab = function(tab) {
-      ['scripts', 'accounts', 'executors', 'finders', 'chat', 'settings'].forEach(t => {
+      ['scripts', 'robux', 'paidhacks', 'accounts', 'executors', 'finders', 'shababna', 'chat', 'settings'].forEach(t => {
         document.getElementById(`admin-view-${t}`).classList.add('hidden');
         const btn = document.getElementById(`admin-tab-${t}`);
         btn.className = t === tab
@@ -1202,6 +1683,50 @@
       appData.scripts = appData.scripts.filter(s => s.id !== id);
       await saveData();
       showToast('تم حذف السكربت للجميع');
+    };
+
+    window.addRobuxPack = async function(e) {
+      e.preventDefault();
+      if (!appData.robux) appData.robux = [];
+      appData.robux.unshift({
+        id: Date.now(),
+        amount: document.getElementById('new-robux-amount').value,
+        price: document.getElementById('new-robux-price').value,
+        delivery: document.getElementById('new-robux-delivery').value,
+        desc: document.getElementById('new-robux-desc').value
+      });
+      e.target.reset();
+      await saveData();
+      showToast('تم نشر باقة الروبوكس للجميع في السحابة ☁️');
+    };
+
+    window.deleteRobuxPack = async function(id) {
+      appData.robux = appData.robux.filter(r => r.id !== id);
+      await saveData();
+      showToast('تم حذف باقة الروبوكس للجميع');
+    };
+
+    window.addPaidHack = async function(e) {
+      e.preventDefault();
+      if (!appData.paidHacks) appData.paidHacks = [];
+      const featuresRaw = document.getElementById('new-phack-features').value;
+      appData.paidHacks.unshift({
+        id: Date.now(),
+        name: document.getElementById('new-phack-name').value,
+        platform: document.getElementById('new-phack-platform').value,
+        duration: document.getElementById('new-phack-duration').value,
+        price: document.getElementById('new-phack-price').value,
+        features: featuresRaw.split(',').map(f => f.trim()).filter(Boolean)
+      });
+      e.target.reset();
+      await saveData();
+      showToast('تم نشر الهاك المدفوع للجميع في السحابة ☁️');
+    };
+
+    window.deletePaidHack = async function(id) {
+      appData.paidHacks = appData.paidHacks.filter(h => h.id !== id);
+      await saveData();
+      showToast('تم حذف الهاك المدفوع للجميع');
     };
 
     window.addAccount = async function(e) {
@@ -1287,11 +1812,56 @@
       showToast('تم حذف الفايندر للجميع');
     };
 
+    // SHABABNA ADMIN ACTIONS (TOP RANKING)
+    window.addShababnaMember = async function(e) {
+      e.preventDefault();
+      if (!appData.shababna) appData.shababna = [];
+      appData.shababna.push({
+        id: Date.now(),
+        name: document.getElementById('new-shabab-name').value.trim(),
+        tiktok: document.getElementById('new-shabab-tiktok').value.trim(),
+        rank: Number(document.getElementById('new-shabab-rank').value) || 99,
+        badge: document.getElementById('new-shabab-badge').value.trim(),
+        link: document.getElementById('new-shabab-link').value.trim()
+      });
+      e.target.reset();
+      await saveData();
+      showToast('🔥 تمت الإضافة إلى قسم شبابنا في السحابة ☁️');
+    };
+
+    window.setShababnaRank = async function(id, newRank) {
+      const member = (appData.shababna || []).find(m => m.id === id);
+      if (!member) return;
+      member.rank = Number(newRank);
+      await saveData();
+      showToast(`🏆 تم تعيين (${member.name}) في الترتيب #${newRank}`);
+    };
+
+    window.deleteShababnaMember = async function(id) {
+      appData.shababna = (appData.shababna || []).filter(m => m.id !== id);
+      await saveData();
+      showToast('تم الحذف من قسم شبابنا');
+    };
+
     function renderAdminLists() {
       document.getElementById('admin-scripts-list').innerHTML = appData.scripts.map(s => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
           <div><span class="font-bold text-white">${s.title}</span> <span class="text-zinc-400">(${s.type === 'free' ? 'مجاني' : s.price})</span></div>
           <button onclick="deleteScript(${s.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-robux-list').innerHTML = (appData.robux || []).map(r => `
+        <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
+          <div><span class="font-bold text-white">${r.amount}</span> <span class="text-myber-red font-mono">(${r.price})</span></div>
+          <button onclick="deleteRobuxPack(${r.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-paidhacks-list').innerHTML = (appData.paidHacks || []).map(h => `
+        <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
+          <div><span class="font-bold text-white">${h.name}</span> <span class="text-zinc-400">(${h.duration})</span> <span class="text-myber-red font-mono">- ${h.price}</span></div>
+          <button onclick="deletePaidHack(${h.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
 
@@ -1321,16 +1891,48 @@
           <button onclick="deleteFinder(${f.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
+
+      const sortedShabab = [...(appData.shababna || [])].sort((a, b) => (Number(a.rank) || 999) - (Number(b.rank) || 999));
+      document.getElementById('admin-shababna-list').innerHTML = sortedShabab.map(m => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black ml-2">TOP #${m.rank}</span>
+            <span class="font-bold text-white">${escapeHTML(m.name)}</span>
+            <span class="text-zinc-400 font-mono mr-1">(${escapeHTML(m.tiktok)})</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setShababnaRank(${m.id}, 1)" class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-bold hover:bg-amber-500/30">🥇 #1</button>
+            <button onclick="setShababnaRank(${m.id}, 2)" class="px-2 py-1 rounded bg-zinc-500/20 text-zinc-200 font-bold hover:bg-zinc-500/30">🥈 #2</button>
+            <button onclick="setShababnaRank(${m.id}, 3)" class="px-2 py-1 rounded bg-amber-800/30 text-amber-400 font-bold hover:bg-amber-800/40">🥉 #3</button>
+            <button onclick="deleteShababnaMember(${m.id})" class="text-rose-500 hover:underline font-bold mr-2">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      const bannedUsers = appData.settings.bannedUsers || [];
+      document.getElementById('admin-banned-users-list').innerHTML = bannedUsers.length === 0
+        ? `<p class="text-xs text-zinc-500">لا يوجد أي مستخدم محظور حالياً.</p>`
+        : bannedUsers.map(b => `
+          <div class="flex items-center justify-between bg-myber-card border border-myber-border p-2.5 rounded-lg text-xs">
+            <div>
+              <span class="font-bold text-white">${escapeHTML(b.name)}</span>
+              <span class="text-[11px] font-mono text-zinc-500 mr-2">(${b.id})</span>
+            </div>
+            <button onclick="unbanChatUser('${b.id}')" class="text-emerald-400 hover:underline font-bold">فك الحظر</button>
+          </div>
+        `).join('');
     }
 
     function loadSettingsIntoInputs() {
-      document.getElementById('setting-whatsapp').value = appData.settings.whatsapp;
-      document.getElementById('setting-discord-link').value = appData.settings.discordLink;
-      document.getElementById('setting-discord-user').value = appData.settings.discordUser;
-      document.getElementById('setting-admin-pass').value = appData.settings.adminPassword;
+      document.getElementById('setting-pinned-socials-title').value = appData.settings.pinnedSocialsTitle || '';
+      document.getElementById('setting-telegram-user').value = appData.settings.telegramUser || '';
+      document.getElementById('setting-whatsapp').value = appData.settings.whatsapp || '';
+      document.getElementById('setting-discord-link').value = appData.settings.discordLink || '';
+      document.getElementById('setting-discord-user').value = appData.settings.discordUser || '';
+      document.getElementById('setting-admin-pass').value = appData.settings.adminPassword || '';
       document.getElementById('admin-pinned-input').value = appData.settings.pinnedAnnouncement || '';
       document.getElementById('admin-banned-words-input').value = (appData.settings.bannedWords || []).join(', ');
-      updateChatLockButtonLabel();
+      updateChatModerationButtons();
     }
 
     window.savePinnedAnnouncement = async function() {
@@ -1341,14 +1943,24 @@
 
     window.toggleChatLock = async function() {
       appData.settings.chatLocked = !appData.settings.chatLocked;
-      updateChatLockButtonLabel();
+      updateChatModerationButtons();
       await saveData();
       showToast(appData.settings.chatLocked ? 'تم قفل الدردشة العامة للجميع' : 'تم فتح الدردشة العامة للجميع');
     };
 
-    function updateChatLockButtonLabel() {
-      const btn = document.getElementById('admin-toggle-chat-lock-btn');
-      btn.textContent = appData.settings.chatLocked ? '🔓 فتح الدردشة للجميع' : '🔒 قفل الدردشة مؤقتاً';
+    window.toggleLinkBlock = async function() {
+      appData.settings.blockLinks = !appData.settings.blockLinks;
+      updateChatModerationButtons();
+      await saveData();
+      showToast(appData.settings.blockLinks ? 'تم تفعيل حظر الروابط في الدردشة' : 'تم السماح بالروابط في الدردشة');
+    };
+
+    function updateChatModerationButtons() {
+      const lockBtn = document.getElementById('admin-toggle-chat-lock-btn');
+      lockBtn.textContent = appData.settings.chatLocked ? '🔓 فتح الدردشة للجميع' : '🔒 قفل الدردشة مؤقتاً';
+
+      const linkBtn = document.getElementById('admin-toggle-links-btn');
+      linkBtn.textContent = appData.settings.blockLinks ? '🔗 حظر الروابط: مفعّل' : '🔗 حظر الروابط: متوقف';
     }
 
     window.clearAllChatMessages = async function() {
@@ -1365,6 +1977,8 @@
     };
 
     window.saveSiteSettings = async function() {
+      appData.settings.pinnedSocialsTitle = document.getElementById('setting-pinned-socials-title').value.trim();
+      appData.settings.telegramUser = document.getElementById('setting-telegram-user').value.trim().replace('@', '');
       appData.settings.whatsapp = document.getElementById('setting-whatsapp').value.trim();
       appData.settings.discordLink = document.getElementById('setting-discord-link').value.trim();
       appData.settings.discordUser = document.getElementById('setting-discord-user').value.trim();
@@ -1372,7 +1986,7 @@
       if (newPass) appData.settings.adminPassword = newPass;
 
       await saveData();
-      showToast('تم حفظ جميع الإعدادات في السحابة بنجاح ☁️');
+      showToast('تم تثبيت حسابات التواصل وحفظ الإعدادات للجميع ☁️');
     };
 
     // Initial render while waiting for cloud snapshot
