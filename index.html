@@ -475,7 +475,7 @@
       <div class="bg-myber-elevated border-b border-myber-border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="w-3 h-3 rounded-full bg-myber-red"></span>
-          <h2 class="text-lg sm:text-xl font-black text-white">لوحة تحكم مايبر السرية (حفظ سحابي مباشر ☁️)</h2>
+          <h2 class="text-lg sm:text-xl font-black text-white">لوحة تحكم مايبر السرية (حفظ سحابي محمي ☁️)</h2>
         </div>
         <button onclick="closeModal('admin-panel-modal')" class="px-3.5 py-1.5 rounded-xl bg-myber-bg border border-myber-border text-zinc-300 hover:text-white text-xs font-bold">
           ✕ إغلاق اللوحة
@@ -627,7 +627,7 @@
         <!-- TAB: MANAGE PUBLIC CHAT & USER BANS -->
         <div id="admin-view-chat" class="hidden space-y-5">
           <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-xl text-xs text-amber-200 flex items-center justify-between gap-2">
-            <span>⏳ <strong>الحذف التلقائي مفعّل:</strong> أي رسالة يمر عليها 24 ساعة تُحذف تلقائياً من قاعدة البيانات ومن شاشة الزوار.</span>
+            <span>⏳ <strong>الحذف التلقائي مفعّل:</strong> أي رسالة يمر عليها 24 ساعة تُحذف تلقائياً من قاعدة البيانات دون المساس بأقسام الموقع.</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -704,7 +704,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-myber-elevated border border-myber-red text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-2xl"></div>
 
-  <!-- FIREBASE CLOUD INTEGRATION + APP LOGIC -->
+  <!-- FIREBASE CLOUD INTEGRATION + ANTI-RESET PROTECTION -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -748,96 +748,18 @@
         bannedWords: ['نصاب', 'احتيال'],
         bannedUsers: []
       },
-      scripts: [
-        {
-          id: 1,
-          title: 'Redz Hub - الإصدار الأحدث',
-          game: 'Blox Fruits',
-          type: 'free',
-          price: 'مجاني',
-          desc: 'تلفيل تلقائي سريع، تجميع فواكه، ريدات تلقائية، وبدون مفتاح (Keyless).',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()'
-        }
-      ],
-      robux: [
-        {
-          id: 401,
-          amount: '400 Robux',
-          price: '6,000 د.ع',
-          delivery: 'كيم باس / كروب',
-          desc: 'شحن سريع ومضمون 100% مع تغطية ضريبة روبلوكس.'
-        },
-        {
-          id: 402,
-          amount: '1,000 Robux',
-          price: '15,000 د.ع',
-          delivery: 'كيم باس / كروب',
-          desc: 'الأكثر طلباً — تسليم فوري عبر التليجرام أو الواتساب.'
-        }
-      ],
-      paidHacks: [
-        {
-          id: 501,
-          name: 'Wave VIP Executor',
-          platform: 'كمبيوتر (Windows)',
-          duration: 'اشتراك شهري',
-          price: '12$',
-          features: ['أقوى مشغل سكربتات 100% UNC', 'تحديثات فورية بعد كل تحديث لروبلوكس', 'حماية عالية ودعم فني مباشر']
-        }
-      ],
-      accounts: [
-        {
-          id: 101,
-          title: 'حساب بلوكس فروت ليفل ماكس + سيوف نادرة',
-          price: '15$',
-          status: 'available',
-          specs: ['ليفل 2600 ماكس', 'سيف CDK + Soul Guitar', 'فواكه مخزنة: ليوبارد ودراغون', 'إيميل غير مربوط']
-        }
-      ],
-      executors: [
-        {
-          id: 201,
-          name: 'Delta Executor',
-          platform: 'أندرويد / iOS',
-          version: 'v2.654',
-          status: 'working',
-          link: 'https://deltaexploits.gg'
-        }
-      ],
-      finders: [
-        {
-          id: 301,
-          title: 'فايندر الفواكه النادرة والميراج',
-          type: 'free',
-          price: 'مجاني',
-          desc: 'ينقلك تلقائياً بين السيرفرات عند ظهور جزيرة الميراج أو فاكهة أسطورية.',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/myber-hub/fruit-finder/main/loader.lua"))()'
-        }
-      ],
-      shababna: [
-        {
-          id: 601,
-          name: 'مايبر الرسمي',
-          tiktok: '@myber',
-          rank: 1,
-          badge: 'المؤسس والداعم الأول',
-          link: 'https://www.tiktok.com/@myber'
-        }
-      ],
-      chatMessages: [
-        {
-          id: 1,
-          sender: 'مايبر',
-          senderId: 'owner_myber',
-          isAdmin: true,
-          text: 'حياكم الله جميعاً في دردشة مايبر! الرسائل تُحذف تلقائياً كل 24 ساعة 🔥',
-          time: 'الآن',
-          timestamp: Date.now()
-        }
-      ]
+      scripts: [],
+      robux: [],
+      paidHacks: [],
+      accounts: [],
+      executors: [],
+      finders: [],
+      shababna: [],
+      chatMessages: []
     };
 
     let appData = structuredClone(defaultData);
+    let isCloudLoaded = false; // 🔒 قفل أمان: يمنع الحفظ قبل قراءة السحابة الحقيقية
     let isAdmin = sessionStorage.getItem('myber_is_admin') === 'true';
     let currentScriptFilter = 'all';
     let currentAccountFilter = 'all';
@@ -872,7 +794,6 @@
       }
     }
 
-    // Heartbeat every 30 seconds to keep live online count accurate
     setInterval(async () => {
       try {
         await setDoc(statsDocRef, {
@@ -883,7 +804,6 @@
       } catch (e) {}
     }, 30000);
 
-    // Listen to live analytics updates
     onSnapshot(statsDocRef, (snap) => {
       if (!snap.exists()) {
         trackVisitorAnalytics();
@@ -911,7 +831,7 @@
     trackVisitorAnalytics();
 
     // ==========================================
-    // MAIN STORE CLOUD SYNC
+    // MAIN STORE CLOUD SYNC (PROTECTED FROM RESET)
     // ==========================================
     function filterExpiredMessages(messages) {
       const now = Date.now();
@@ -921,7 +841,7 @@
       });
     }
 
-    onSnapshot(storeDocRef, async (docSnap) => {
+    onSnapshot(storeDocRef, (docSnap) => {
       const dot = document.getElementById('cloud-status-dot');
       const txt = document.getElementById('cloud-status-text');
 
@@ -932,31 +852,25 @@
 
         appData = {
           settings: { ...defaultData.settings, ...(cloudData.settings || {}) },
-          scripts: cloudData.scripts || [],
-          robux: cloudData.robux !== undefined ? cloudData.robux : defaultData.robux,
-          paidHacks: cloudData.paidHacks !== undefined ? cloudData.paidHacks : defaultData.paidHacks,
-          accounts: cloudData.accounts || [],
-          executors: cloudData.executors || [],
-          finders: cloudData.finders || [],
-          shababna: cloudData.shababna !== undefined ? cloudData.shababna : defaultData.shababna,
+          scripts: Array.isArray(cloudData.scripts) ? cloudData.scripts : [],
+          robux: Array.isArray(cloudData.robux) ? cloudData.robux : [],
+          paidHacks: Array.isArray(cloudData.paidHacks) ? cloudData.paidHacks : [],
+          accounts: Array.isArray(cloudData.accounts) ? cloudData.accounts : [],
+          executors: Array.isArray(cloudData.executors) ? cloudData.executors : [],
+          finders: Array.isArray(cloudData.finders) ? cloudData.finders : [],
+          shababna: Array.isArray(cloudData.shababna) ? cloudData.shababna : [],
           chatMessages: validMessages
         };
 
-        if (validMessages.length !== rawMessages.length) {
-          try {
-            await setDoc(storeDocRef, appData);
-          } catch (e) {}
-        }
+        // تأكيد أن البيانات الحقيقية انقرأت من السحابة
+        isCloudLoaded = true;
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+        txt.textContent = "الدليل الرسمي الشامل • متصل بالسحابة مباشرة 24/7";
       } else {
-        try {
-          await setDoc(storeDocRef, defaultData);
-        } catch (err) {
-          console.error("Firestore init error:", err);
-        }
+        // تم منع الكتابة التلقائية للبيانات التجريبية نهائياً!
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        txt.textContent = "بانتظار أول حفظ من لوحة التحكم...";
       }
-
-      dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-      txt.textContent = "الدليل الرسمي الشامل • متصل بالسحابة مباشرة 24/7";
 
       refreshAllUI();
     }, (error) => {
@@ -964,22 +878,29 @@
       const dot = document.getElementById('cloud-status-dot');
       const txt = document.getElementById('cloud-status-text');
       dot.className = "w-2 h-2 rounded-full bg-myber-red";
-      txt.textContent = "تنبيه: يرجى التأكد من اتصال قاعدة البيانات";
-      refreshAllUI();
+      txt.textContent = "انقطع الاتصال بالسحابة — تم إيقاف الحفظ لحماية بياناتك";
     });
 
+    // حذف الرسائل المنتهية بعد 24 ساعة عبر تحديث حقل الرسائل فقط دون لمس باقي الأقسام
     setInterval(() => {
+      if (!isCloudLoaded) return;
       const before = appData.chatMessages.length;
       appData.chatMessages = filterExpiredMessages(appData.chatMessages);
       if (appData.chatMessages.length !== before) {
         renderChat();
-        saveData();
+        updateDoc(storeDocRef, { chatMessages: appData.chatMessages }).catch(() => {});
       }
     }, 60000);
 
+    // دالة الحفظ المحمية بالدمج (merge: true)
     async function saveData() {
+      if (!isCloudLoaded && !isAdmin) {
+        showToast("انتظر ثواني حتى يكتمل الاتصال بالسحابة أولاً!");
+        return;
+      }
       try {
-        await setDoc(storeDocRef, appData);
+        await setDoc(storeDocRef, appData, { merge: true });
+        isCloudLoaded = true;
       } catch (err) {
         console.error("Save error:", err);
         showToast("خطأ في الحفظ السحابي!");
@@ -1056,7 +977,7 @@
     window.verifySecretPassword = function(e) {
       e.preventDefault();
       const entered = document.getElementById('secret-password-input').value;
-      if (entered === appData.settings.adminPassword) {
+      if (entered === (appData.settings.adminPassword || DEFAULT_PASSWORD)) {
         isAdmin = true;
         sessionStorage.setItem('myber_is_admin', 'true');
         closeModal('secret-login-modal');
@@ -1134,18 +1055,18 @@
         <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-myber-elevated text-zinc-300 border border-myber-border">${s.game}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-myber-elevated text-zinc-300 border border-myber-border">${escapeHTML(s.game)}</span>
               ${s.type === 'free'
                 ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">مجاني</span>`
-                : `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-myber-red/20 text-myber-red border border-myber-red/40">VIP • ${s.price}</span>`
+                : `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-myber-red/20 text-myber-red border border-myber-red/40">VIP • ${escapeHTML(s.price)}</span>`
               }
             </div>
-            <h3 class="text-lg font-extrabold text-white mb-2">${s.title}</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${s.desc}</p>
+            <h3 class="text-lg font-extrabold text-white mb-2">${escapeHTML(s.title)}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${escapeHTML(s.desc)}</p>
           </div>
           ${s.type === 'free'
             ? `<button onclick="openCodeModal(${s.id}, 'script')" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-extrabold text-xs transition">📋 الحصول على السكربت</button>`
-            : `<button onclick="openOrderModal('سكربت VIP', '${s.title.replace(/'/g, "\\'")}', '${s.price}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">🛒 شراء السكربت (${s.price})</button>`
+            : `<button onclick="openOrderModal('سكربت VIP', '${escapeHTML(s.title).replace(/'/g, "\\'")}', '${escapeHTML(s.price)}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">🛒 شراء السكربت (${escapeHTML(s.price)})</button>`
           }
         </div>
       `).join('');
@@ -1162,16 +1083,16 @@
         <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">💎 ${r.delivery || 'شحن سريع'}</span>
-              <span class="text-base font-black text-myber-red font-mono">${r.price}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">💎 ${escapeHTML(r.delivery || 'شحن سريع')}</span>
+              <span class="text-base font-black text-myber-red font-mono">${escapeHTML(r.price)}</span>
             </div>
             <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2">
-              <span>${r.amount}</span>
+              <span>${escapeHTML(r.amount)}</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${r.desc || 'شحن روبوكس مضمون وسريع عبر الدعم المباشر.'}</p>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${escapeHTML(r.desc || 'شحن روبوكس مضمون وسريع عبر الدعم المباشر.')}</p>
           </div>
-          <button onclick="openOrderModal('شحن روبوكس', '${r.amount.replace(/'/g, "\\'")}', '${r.price}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
-            🛒 شراء الباقة (${r.price})
+          <button onclick="openOrderModal('شحن روبوكس', '${escapeHTML(r.amount).replace(/'/g, "\\'")}', '${escapeHTML(r.price)}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
+            🛒 شراء الباقة (${escapeHTML(r.price)})
           </button>
         </div>
       `).join('');
@@ -1188,17 +1109,17 @@
         <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">👑 ${h.duration}</span>
-              <span class="text-base font-black text-myber-red font-mono">${h.price}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">👑 ${escapeHTML(h.duration)}</span>
+              <span class="text-base font-black text-myber-red font-mono">${escapeHTML(h.price)}</span>
             </div>
-            <h3 class="text-lg font-extrabold text-white mb-1">${h.name}</h3>
-            <p class="text-xs text-zinc-400 mb-3">المنصة: <span class="text-white font-semibold">${h.platform}</span></p>
+            <h3 class="text-lg font-extrabold text-white mb-1">${escapeHTML(h.name)}</h3>
+            <p class="text-xs text-zinc-400 mb-3">المنصة: <span class="text-white font-semibold">${escapeHTML(h.platform)}</span></p>
             <ul class="space-y-1.5 mb-5">
-              ${(h.features || []).map(f => `<li class="text-xs text-zinc-300 flex items-center gap-2"><span class="text-myber-red">✔</span><span>${f}</span></li>`).join('')}
+              ${(h.features || []).map(f => `<li class="text-xs text-zinc-300 flex items-center gap-2"><span class="text-myber-red">✔</span><span>${escapeHTML(f)}</span></li>`).join('')}
             </ul>
           </div>
-          <button onclick="openOrderModal('هاك مدفوع VIP', '${h.name.replace(/'/g, "\\'")} (${h.duration})', '${h.price}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
-            👑 شراء الهاك (${h.price})
+          <button onclick="openOrderModal('هاك مدفوع VIP', '${escapeHTML(h.name).replace(/'/g, "\\'")} (${escapeHTML(h.duration)})', '${escapeHTML(h.price)}')" class="w-full py-3 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">
+            👑 شراء الهاك (${escapeHTML(h.price)})
           </button>
         </div>
       `).join('');
@@ -1232,15 +1153,15 @@
                 ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">● متاح للبيع</span>`
                 : `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-zinc-700/40 text-zinc-400 border border-zinc-600/40">✕ مباع</span>`
               }
-              <span class="text-base font-black text-myber-red font-mono">${a.price}</span>
+              <span class="text-base font-black text-myber-red font-mono">${escapeHTML(a.price)}</span>
             </div>
-            <h3 class="text-lg font-extrabold text-white mb-3">${a.title}</h3>
+            <h3 class="text-lg font-extrabold text-white mb-3">${escapeHTML(a.title)}</h3>
             <ul class="space-y-1.5 mb-5">
-              ${(a.specs || []).map(spec => `<li class="text-xs text-zinc-300 flex items-center gap-2"><span class="text-myber-red">▪</span><span>${spec}</span></li>`).join('')}
+              ${(a.specs || []).map(spec => `<li class="text-xs text-zinc-300 flex items-center gap-2"><span class="text-myber-red">▪</span><span>${escapeHTML(spec)}</span></li>`).join('')}
             </ul>
           </div>
           ${a.status === 'available'
-            ? `<button onclick="openOrderModal('حساب روبلوكس', '${a.title.replace(/'/g, "\\'")}', '${a.price}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">🛒 شراء الحساب الآن</button>`
+            ? `<button onclick="openOrderModal('حساب روبلوكس', '${escapeHTML(a.title).replace(/'/g, "\\'")}', '${escapeHTML(a.price)}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition red-glow-shadow-hover">🛒 شراء الحساب الآن</button>`
             : `<button disabled class="w-full py-2.5 rounded-xl bg-myber-elevated text-zinc-500 font-bold text-xs cursor-not-allowed">تم بيع الحساب</button>`
           }
         </div>
@@ -1249,6 +1170,11 @@
 
     function renderExecutors() {
       const grid = document.getElementById('executors-grid');
+      if (!appData.executors || appData.executors.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">لا توجد هاكات مضافة حالياً.</div>`;
+        return;
+      }
+
       const statusMap = {
         working: { label: 'يعمل ومحدّث', badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', dot: 'bg-emerald-400' },
         updating: { label: 'قيد التحديث', badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30', dot: 'bg-amber-400' },
@@ -1261,10 +1187,10 @@
           <div class="bg-myber-card border border-myber-border rounded-2xl p-5 flex items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2.5">
-                <h3 class="text-lg font-extrabold text-white">${ex.name}</h3>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-myber-elevated text-zinc-300 border border-myber-border">${ex.version}</span>
+                <h3 class="text-lg font-extrabold text-white">${escapeHTML(ex.name)}</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-myber-elevated text-zinc-300 border border-myber-border">${escapeHTML(ex.version)}</span>
               </div>
-              <p class="text-xs text-zinc-400">المنصة: <span class="text-white font-semibold">${ex.platform}</span></p>
+              <p class="text-xs text-zinc-400">المنصة: <span class="text-white font-semibold">${escapeHTML(ex.platform)}</span></p>
               <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg border ${st.badge}">
                 <span class="w-2 h-2 rounded-full ${st.dot}"></span>
                 <span>${st.label}</span>
@@ -1293,6 +1219,11 @@
       const grid = document.getElementById('finders-grid');
       const filtered = appData.finders.filter(f => currentFinderFilter === 'all' || f.type === currentFinderFilter);
 
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">لا توجد فايندرات في هذا التصنيف حالياً.</div>`;
+        return;
+      }
+
       grid.innerHTML = filtered.map(f => `
         <div class="bg-myber-card border border-myber-border hover:border-myber-red/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200">
           <div>
@@ -1300,15 +1231,15 @@
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-myber-elevated text-zinc-300 border border-myber-border">Server Finder</span>
               ${f.type === 'free'
                 ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">مجاني</span>`
-                : `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-myber-red/20 text-myber-red border border-myber-red/40">VIP • ${f.price}</span>`
+                : `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-myber-red/20 text-myber-red border border-myber-red/40">VIP • ${escapeHTML(f.price)}</span>`
               }
             </div>
-            <h3 class="text-lg font-extrabold text-white mb-2">${f.title}</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${f.desc}</p>
+            <h3 class="text-lg font-extrabold text-white mb-2">${escapeHTML(f.title)}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">${escapeHTML(f.desc)}</p>
           </div>
           ${f.type === 'free'
             ? `<button onclick="openCodeModal(${f.id}, 'finder')" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-extrabold text-xs transition">📋 نسخ كود الفايندر</button>`
-            : `<button onclick="openOrderModal('فايندر VIP', '${f.title.replace(/'/g, "\\'")}', '${f.price}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition">🛒 اشتراك بالفايندر (${f.price})</button>`
+            : `<button onclick="openOrderModal('فايندر VIP', '${escapeHTML(f.title).replace(/'/g, "\\'")}', '${escapeHTML(f.price)}')" class="w-full py-2.5 rounded-xl bg-myber-red hover:bg-myber-redHover text-white font-extrabold text-xs transition">🛒 اشتراك بالفايندر (${escapeHTML(f.price)})</button>`
           }
         </div>
       `).join('');
@@ -1470,6 +1401,10 @@
 
     window.sendPublicMessage = async function(e) {
       e.preventDefault();
+      if (!isCloudLoaded) {
+        showToast('انتظر ثواني حتى يكتمل الاتصال بالسحابة أولاً!');
+        return;
+      }
       if (!isAdmin && isCurrentUserBanned()) {
         showToast('أنت محظور من الكتابة في الدردشة!');
         return;
@@ -1526,13 +1461,17 @@
       }
 
       input.value = '';
-      await saveData();
+      try {
+        await updateDoc(storeDocRef, { chatMessages: appData.chatMessages });
+      } catch (err) {
+        await saveData();
+      }
     };
 
     window.deleteChatMessage = async function(id) {
       if (!isAdmin) return;
       appData.chatMessages = appData.chatMessages.filter(m => m.id !== id);
-      await saveData();
+      await updateDoc(storeDocRef, { chatMessages: appData.chatMessages });
       showToast('🗑️ تم حذف الرسالة للجميع');
     };
 
@@ -1812,7 +1751,6 @@
       showToast('تم حذف الفايندر للجميع');
     };
 
-    // SHABABNA ADMIN ACTIONS (TOP RANKING)
     window.addShababnaMember = async function(e) {
       e.preventDefault();
       if (!appData.shababna) appData.shababna = [];
@@ -1846,28 +1784,28 @@
     function renderAdminLists() {
       document.getElementById('admin-scripts-list').innerHTML = appData.scripts.map(s => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${s.title}</span> <span class="text-zinc-400">(${s.type === 'free' ? 'مجاني' : s.price})</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(s.title)}</span> <span class="text-zinc-400">(${s.type === 'free' ? 'مجاني' : escapeHTML(s.price)})</span></div>
           <button onclick="deleteScript(${s.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
 
       document.getElementById('admin-robux-list').innerHTML = (appData.robux || []).map(r => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${r.amount}</span> <span class="text-myber-red font-mono">(${r.price})</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(r.amount)}</span> <span class="text-myber-red font-mono">(${escapeHTML(r.price)})</span></div>
           <button onclick="deleteRobuxPack(${r.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
 
       document.getElementById('admin-paidhacks-list').innerHTML = (appData.paidHacks || []).map(h => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${h.name}</span> <span class="text-zinc-400">(${h.duration})</span> <span class="text-myber-red font-mono">- ${h.price}</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(h.name)}</span> <span class="text-zinc-400">(${escapeHTML(h.duration)})</span> <span class="text-myber-red font-mono">- ${escapeHTML(h.price)}</span></div>
           <button onclick="deletePaidHack(${h.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
 
       document.getElementById('admin-accounts-list').innerHTML = appData.accounts.map(a => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${a.title}</span> <span class="text-myber-red font-mono">(${a.price})</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(a.title)}</span> <span class="text-myber-red font-mono">(${escapeHTML(a.price)})</span></div>
           <div class="flex items-center gap-3">
             <button onclick="toggleAccountStatus(${a.id})" class="text-amber-400 hover:underline font-bold">${a.status === 'available' ? 'تعيين كمباع' : 'إعادة كمتاح'}</button>
             <button onclick="deleteAccount(${a.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
@@ -1877,7 +1815,7 @@
 
       document.getElementById('admin-executors-list').innerHTML = appData.executors.map(ex => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${ex.name}</span> <span class="text-zinc-400">(${ex.version} - ${ex.status})</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(ex.name)}</span> <span class="text-zinc-400">(${escapeHTML(ex.version)} - ${ex.status})</span></div>
           <div class="flex items-center gap-3">
             <button onclick="cycleExecutorStatus(${ex.id})" class="text-emerald-400 hover:underline font-bold">تغيير الحالة</button>
             <button onclick="deleteExecutor(${ex.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
@@ -1887,7 +1825,7 @@
 
       document.getElementById('admin-finders-list').innerHTML = appData.finders.map(f => `
         <div class="flex items-center justify-between bg-myber-bg border border-myber-border p-3 rounded-xl text-xs">
-          <div><span class="font-bold text-white">${f.title}</span> <span class="text-zinc-400">(${f.type === 'free' ? 'مجاني' : f.price})</span></div>
+          <div><span class="font-bold text-white">${escapeHTML(f.title)}</span> <span class="text-zinc-400">(${f.type === 'free' ? 'مجاني' : escapeHTML(f.price)})</span></div>
           <button onclick="deleteFinder(${f.id})" class="text-rose-500 hover:underline font-bold">حذف</button>
         </div>
       `).join('');
@@ -1965,7 +1903,7 @@
 
     window.clearAllChatMessages = async function() {
       appData.chatMessages = [];
-      await saveData();
+      await updateDoc(storeDocRef, { chatMessages: [] });
       showToast('تم مسح جميع رسائل الدردشة للجميع');
     };
 
@@ -1989,7 +1927,6 @@
       showToast('تم تثبيت حسابات التواصل وحفظ الإعدادات للجميع ☁️');
     };
 
-    // Initial render while waiting for cloud snapshot
     refreshAllUI();
   </script>
 </body>
